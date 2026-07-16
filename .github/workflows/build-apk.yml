@@ -1,0 +1,74 @@
+name: Build & Release APK
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp -r index.html config.js css js icons splash sw.js favicon.ico manifest.json www/
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Write keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/la-cave.keystore
+
+      - name: Read version
+        run: |
+          BASE=$(node -p "require('./package.json').version")
+          echo "VERSION=${BASE}.${{ github.run_number }}" >> $GITHUB_ENV
+
+      - name: Build & sign APK
+        run: |
+          cd android && ./gradlew assembleRelease \
+            -PversionCode=${{ github.run_number }} \
+            -PversionName="${{ env.VERSION }}" \
+            -Pandroid.injected.signing.store.file=$(pwd)/la-cave.keystore \
+            -Pandroid.injected.signing.store.password=${{ secrets.KEYSTORE_PASSWORD }} \
+            -Pandroid.injected.signing.key.alias=la-cave \
+            -Pandroid.injected.signing.key.password=${{ secrets.KEY_PASSWORD }}
+
+      - name: Rename APK
+        run: mv android/app/build/outputs/apk/release/app-release.apk la-cave-v${{ env.VERSION }}.apk
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: "La Cave v${{ env.VERSION }}"
+          generate_release_notes: true
+          files: |
+            la-cave-v${{ env.VERSION }}.apk
+            data/wine-db.json.gz

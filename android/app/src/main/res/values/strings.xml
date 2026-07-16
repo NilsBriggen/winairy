@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">La Cave</string>
+    <string name="title_activity_main">La Cave</string>
+    <string name="package_name">io.github.nilsbriggen.lacave</string>
+    <string name="custom_url_scheme">io.github.nilsbriggen.lacave</string>
+</resources>

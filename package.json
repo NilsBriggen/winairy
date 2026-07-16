@@ -1,0 +1,17 @@
+{
+  "name": "la-cave",
+  "version": "2.0",
+  "private": true,
+  "scripts": {
+    "sync": "mkdir -p www && cp -r index.html config.js css js icons splash sw.js favicon.ico manifest.json www/ && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "puppeteer": "^22.15.0"
+  }
+}

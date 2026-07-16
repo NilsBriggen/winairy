@@ -1,0 +1,52 @@
+{
+  "packageId": "io.github.nilsbriggen.twa",
+  "host": "nilsbriggen.github.io",
+  "name": "La Cave - Wine Cellar Manager",
+  "launcherName": "La Cave",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#8b1a2e",
+  "themeColorDark": "#0f0c09",
+  "navigationColor": "#0f0c09",
+  "navigationColorDark": "#0f0c09",
+  "navigationDividerColor": "#00000000",
+  "navigationDividerColorDark": "#00000000",
+  "backgroundColor": "#0f0c09",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://nilsbriggen.github.io/icons/icon-512x512.png",
+  "maskableIconUrl": "https://nilsbriggen.github.io/icons/icon-512x512.png",
+  "monochromeIconUrl": "",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "la-cave"
+  },
+  "appVersionCode": 1,
+  "appVersion": "1.0.1",
+  "shortcuts": [
+    {
+      "name": "View Cellar",
+      "shortName": "Cellar",
+      "url": "/?view=cellar",
+      "chosenIconUrl": "https://nilsbriggen.github.io/icons/icon-96x96.png"
+    },
+    {
+      "name": "Add Wine",
+      "shortName": "Add",
+      "url": "/?view=add",
+      "chosenIconUrl": "https://nilsbriggen.github.io/icons/icon-96x96.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://nilsbriggen.github.io/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": { "enabled": false },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://nilsbriggen.github.io/",
+  "minSdkVersion": 21,
+  "fingerprints": []
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.nilsbriggen.lacave",
+  "appName": "La Cave",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

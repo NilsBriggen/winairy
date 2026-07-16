@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#8b1a2e" rx="110"/>
+  
+  <!-- Wine glass icon (scaled and centered) -->
+  <g transform="translate(256, 256) scale(10)">
+    <path d="M8 22h8M7 10h10M12 15v7M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5z" 
+          transform="translate(-12, -12)"
+          stroke="#f0e6d0" 
+          fill="none" 
+          stroke-width="2" 
+          stroke-linecap="round" 
+          stroke-linejoin="round"/>
+  </g>
+</svg>

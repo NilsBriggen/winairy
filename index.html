@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="La Cave">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0f0c09" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#8b1a2e" media="(prefers-color-scheme: light)">
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://firestore.googleapis.com https://firebaseauth.googleapis.com https://firebasestorage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://github.com https://cdn.jsdelivr.net https://www.gstatic.com https://unpkg.com; img-src 'self' blob: data:; media-src 'self' blob:;">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+  
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" href="/icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/icons/icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="96x96" href="/icons/icon-96x96.png">
+  <link rel="apple-touch-icon" sizes="128x128" href="/icons/icon-128x128.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="384x384" href="/icons/icon-384x384.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512x512.png">
+  
+  <!-- Standard favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-72x72.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-72x72.png">
+  
+  <!-- iOS Splash Screens -->
+  <!-- iPhone 5/SE -->
+  <link rel="apple-touch-startup-image" href="/splash/launch-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)">
+  <!-- iPhone 6/7/8 -->
+  <link rel="apple-touch-startup-image" href="/splash/launch-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+  <!-- iPhone 6+/7+/8+ -->
+  <link rel="apple-touch-startup-image" href="/splash/launch-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)">
+  <!-- iPhone X/XS/11 Pro -->
+  <link rel="apple-touch-startup-image" href="/splash/launch-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+  <!-- iPhone XS Max/11 Pro Max -->
+  <link rel="apple-touch-startup-image" href="/splash/launch-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)">
+  <!-- iPhone XR/11 -->
+  <link rel="apple-touch-startup-image" href="/splash/launch-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+  <!-- iPhone 12/13/14 Pro -->
+  <link rel="apple-touch-startup-image" href="/splash/launch-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+  <!-- iPhone 12/13/14 Pro Max -->
+  <link rel="apple-touch-startup-image" href="/splash/launch-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)">
+  
+  <!-- SEO & Social -->
+  <meta name="description" content="Your personal wine cellar manager. Track, organize, and enjoy your collection.">
+  <meta name="keywords" content="wine, cellar, manager, collection, tracking">
+  <meta name="author" content="La Cave">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="La Cave — Wine Cellar Manager">
+  <meta property="og:description" content="Your personal wine cellar manager. Track, organize, and enjoy your collection.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nilsbriggen.github.io/">
+  <meta property="og:image" content="https://nilsbriggen.github.io/icons/icon-512x512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="La Cave — Wine Cellar Manager">
+  <meta name="twitter:description" content="Your personal wine cellar manager. Track, organize, and enjoy your collection.">
+  <meta name="twitter:image" content="https://nilsbriggen.github.io/icons/icon-512x512.png">
+  <link rel="canonical" href="https://nilsbriggen.github.io/">
+
+  <title>La Cave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://www.gstatic.com">
+</head>
+<body>
+<a href="#content" class="skip-link">Skip to content</a>
+
+<noscript>
+  <div style="padding:40px;text-align:center;font-family:sans-serif">
+    <h1>La Cave requires JavaScript</h1>
+    <p>This wine cellar app runs entirely in your browser. Please enable JavaScript to continue.</p>
+  </div>
+</noscript>
+
+<div id="auth">
+  <div style="width:100%;display:flex;align-items:center;justify-content:center">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 22h8M7 10h10M12 15v7M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5z"/></svg>
+        </div>
+        <div class="auth-name" id="auth-app-name">La Cave</div>
+        <div class="auth-sub" id="auth-sub">Wine Cellar</div>
+      </div>
+      <div class="lang-toggle-auth">
+        <button class="lang-btn act" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+      </div>
+      <div id="auth-setup" class="hidden">
+        <div class="auth-title" id="auth-setup-title">Welcome to La Cave</div>
+        <div class="auth-desc" id="auth-setup-desc">Set the family password to protect your cellar.</div>
+        <div class="fgrp"><label class="flabel" id="setup-pw1-label">Password</label><div class="pw-wrap"><input type="password" class="finput pw-input" id="setup-pw1" placeholder="Choose a password" autocomplete="new-password"><button class="pw-toggle" onclick="togglePw('setup-pw1',this)" type="button"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <div class="fgrp"><label class="flabel" id="setup-pw2-label">Confirm password</label><div class="pw-wrap"><input type="password" class="finput pw-input" id="setup-pw2" placeholder="Repeat password" autocomplete="new-password"><button class="pw-toggle" onclick="togglePw('setup-pw2',this)" type="button"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <div class="auth-err" id="setup-err"></div>
+        <button class="btn btn-prim btn-full" id="setup-btn" onclick="doSetup()">Set password &amp; enter</button>
+      </div>
+      <div id="auth-login" class="hidden">
+        <div class="auth-title" id="auth-login-title">Welcome back</div>
+        <div class="auth-desc" id="auth-login-desc">Enter the family password to access your cellar.</div>
+        <div class="fgrp"><label class="flabel" id="login-pw-label">Password</label><div class="pw-wrap"><input type="password" class="finput pw-input" id="login-pw" placeholder="Family password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button class="pw-toggle" onclick="togglePw('login-pw',this)" type="button"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <div class="remember-row"><input type="checkbox" id="remember-me"><label for="remember-me" id="remember-label">Stay logged in on this device</label></div>
+        <div class="auth-err" id="login-err"></div>
+        <button class="btn btn-prim btn-full" id="login-btn" onclick="doLogin()">Enter cellar</button>
+        <div class="auth-footer" id="login-footer">Forgot the password? An admin can reset it in Settings.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-row">
+        <div class="sb-logo-icon"><svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M7 10h10M12 15v7M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5z"/></svg></div>
+        <div><div class="sb-logo-text" id="sb-app-name">La Cave</div><div class="sb-logo-sub" id="sb-logo-sub">Wine Cellar</div></div>
+      </div>
+    </div>
+    <nav class="sb-nav" id="sb-nav"></nav>
+    <div class="sb-footer">
+      <div class="sb-stat-label" id="sb-stat-label">Total cellar</div>
+      <div class="sb-stat-val" id="sb-total">—</div>
+      <div class="sb-stat-unit" id="sb-stat-unit">bottles</div>
+      <div class="sync-row"><div class="sync-dot local" id="sync-dot"></div><span class="sync-label" id="sync-label">Local only</span></div>
+      <div id="sb-footer-extra"></div>
+      <button class="sb-logout" onclick="logout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Lock &amp; logout</button>
+    </div>
+  </aside>
+  <div id="main">
+    <header id="header"></header>
+    <div id="content"></div>
+  </div>
+  <nav id="mob-nav">
+    <button class="mob-ni" onclick="go('dashboard')"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span id="mob-label-dashboard">Home</span></button>
+    <button class="mob-ni" onclick="go('cellar')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span id="mob-label-cellar">Cellar</span></button>
+    <button class="mob-ni mob-ni-scan" onclick="openScanner()"><div class="scan-btn-ring"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg></div><span>Scan</span></button>
+    <button class="mob-ni" onclick="go('stats')"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span id="mob-label-stats">Stats</span></button>
+    <button class="mob-ni" onclick="go('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span id="mob-label-settings">Settings</span></button>
+  </nav>
+</main>
+
+<!-- QR Scanner Overlay -->
+<div id="scanner-overlay" class="scanner-overlay hidden" role="dialog" aria-modal="true" aria-label="Scan rack tag">
+  <div class="scanner-header">
+    <button class="scanner-close" onclick="closeScanner()"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <span class="scanner-title">Scan rack tag</span>
+    <button id="scanner-cam-btn" class="scanner-cam-btn" onclick="openCamPicker()" style="display:none" aria-label="Select camera"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20 4h-3.17L15 2H9L7.17 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11.5V13H9v2.5L5.5 12 9 8.5V11h6V8.5l3.5 3.5-3.5 3.5z"/></svg></button>
+  </div>
+  <div class="scanner-viewport">
+    <video id="scanner-video" playsinline webkit-playsinline autoplay muted></video>
+    <canvas id="scanner-canvas" style="display:none"></canvas>
+    <div class="scanner-frame">
+      <div class="sf-corner sf-tl"></div>
+      <div class="sf-corner sf-tr"></div>
+      <div class="sf-corner sf-bl"></div>
+      <div class="sf-corner sf-br"></div>
+      <div class="scanner-line"></div>
+    </div>
+  </div>
+  <div class="scanner-hint" id="scanner-hint">Point at a rack QR tag</div>
+  <button id="scanner-shutter" class="scanner-shutter hidden" onclick="captureLabelPhoto()" aria-label="Capture photo">
+    <div class="shutter-ring"></div>
+  </button>
+  <div id="scanner-cam-sheet" class="scanner-cam-sheet hidden">
+    <div class="scanner-cam-backdrop" onclick="closeCamPicker()"></div>
+    <div class="scanner-cam-panel">
+      <div class="scanner-cam-panel-title">Select camera</div>
+      <div id="scanner-cam-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Script loading order matters — each file uses globals from the files above it -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>     <!-- ★ Only file you edit: Firebase config + password hash -->
+<script src="js/i18n.js"></script>    <!--   EN/DE translations and t() function                  -->
+<script src="js/utils.js"></script>   <!--   Constants, icons, utility functions                  -->
+<script src="js/auth.js"></script>    <!--   Authentication and session management                 -->
+<script src="js/sync.js"></script>    <!--   Firebase Firestore real-time sync                     -->
+<script src="js/render.js"></script>  <!--   All UI rendering functions                            -->
+<script src="js/charts.js"></script>  <!--   V2: Chart.js initializations                          -->
+<script src="js/wine-db.js"></script> <!--   Local wine database (IndexedDB)                       -->
+<script src="js/ocr.js"></script>     <!--   Optional Tesseract.js label OCR                       -->
+<script src="js/app.js"></script>     <!--   State, actions, navigation, app init                  -->
+
+<!-- PWA Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(registration => {
+        console.log('✓ Service Worker registered:', registration.scope);
+        
+        // Check for updates
+        registration.addEventListener('updatefound', () => {
+          const newWorker = registration.installing;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              // New service worker available, show update notification
+              if (window.toast) {
+                toast('Update available! Refresh to get the latest version.', 'sync');
+              }
+            }
+          });
+        });
+      })
+      .catch(error => {
+        console.log('Service Worker registration failed:', error);
+      });
+  });
+
+  // Handle offline/online status
+  window.addEventListener('online', () => {
+    if (window.toast) toast('Back online!', 'ok');
+  });
+  
+  window.addEventListener('offline', () => {
+    if (window.toast) toast('You are offline. Changes will sync when reconnected.', 'err');
+  });
+}
+
+// Install prompt for PWA
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  
+  // Show install button/banner (can be customized in the app)
+  console.log('PWA install prompt available');
+  
+  // You could add a custom install button here
+  // For example: showInstallButton();
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('PWA installed successfully!');
+  deferredPrompt = null;
+  if (window.toast) toast('La Cave installed! Access it from your home screen.', 'ok');
+});
+
+// iOS standalone mode detection
+if (window.navigator.standalone === true) {
+  console.log('Running in iOS standalone mode');
+}
+</script>
+</body>
+</html>

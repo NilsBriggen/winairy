@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Minimal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qunit@2/qunit/qunit.css">
+</head>
+<body>
+<div id="qunit"></div>
+<div id="qunit-fixture"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qunit@2/qunit/qunit.js"></script>
+<script>
+QUnit.config.testTimeout = 30000;
+QUnit.config.reorder = false;
+
+QUnit.testStart(function(details) {
+  console.log('>>> TEST START:', details.module, '>', details.name);
+});
+QUnit.testDone(function(details) {
+  const status = details.failed > 0 ? 'FAIL' : (details.skipped ? 'SKIP' : 'PASS');
+  console.log('<<< TEST DONE :', details.module, '>', details.name, '|', status);
+});
+QUnit.on('runEnd', function(details) {
+  console.log('=== RUN END ===', JSON.stringify({
+    total: details.testCounts.total,
+    passed: details.testCounts.passed,
+    failed: details.testCounts.failed,
+    skipped: details.testCounts.skipped,
+    runtime: details.runtime
+  }));
+});
+</script>
+
+<script>
+QUnit.module('Bisection');
+for (let i = 1; i <= 12; i++) {
+  QUnit.test('async test ' + i, async function(assert) {
+    console.log('  body:', i);
+    await Promise.resolve();
+    console.log('  done:', i);
+    assert.ok(true);
+  });
+}
+</script>
+
+</body>
+</html>

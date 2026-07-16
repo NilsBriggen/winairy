@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Minimal Flaky Reproduction</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qunit@2.19.0/qunit/qunit.css">
+</head>
+<body>
+<div id="qunit"></div>
+<div id="qunit-fixture"></div>
+
+<!-- Auth screen -->
+<div id="auth">
+  <div id="auth-setup" class="hidden">
+    <input type="password" id="setup-pw1">
+    <input type="password" id="setup-pw2">
+    <div id="setup-err"></div>
+    <button id="setup-btn">Set password</button>
+  </div>
+  <div id="auth-login" class="hidden">
+    <input type="password" id="login-pw">
+    <input type="checkbox" id="remember-me">
+    <div id="login-err"></div>
+    <button id="login-btn">Enter</button>
+  </div>
+</div>
+
+<main id="app" class="hidden">
+  <aside id="sidebar">
+    <nav class="sb-nav" id="sb-nav"></nav>
+    <div class="sb-footer">
+      <div class="sync-dot local" id="sync-dot"></div>
+      <span class="sync-label" id="sync-label">Local only</span>
+    </div>
+  </aside>
+  <div id="main">
+    <header id="header"></header>
+    <div id="content"></div>
+  </div>
+</main>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qunit@2.19.0/qunit/qunit.js"></script>
+<script>
+  QUnit.config.testTimeout = 30000;
+  QUnit.config.notrycatch = false;
+  QUnit.config.stopOnFailure = false;
+  QUnit.config.reorder = false;
+
+  QUnit.testStart(function(details) {
+    console.log('>>> START:', details.name);
+  });
+  QUnit.testDone(function(details) {
+    console.log('<<< DONE :', details.name, details.failed > 0 ? 'FAIL' : 'PASS');
+  });
+  QUnit.on('runEnd', function(details) {
+    console.log('=== RUN END ===', JSON.stringify(details.testCounts));
+  });
+</script>
+
+<!-- App config -->
+<script src="config-test.js"></script>
+
+<!-- App scripts -->
+<script src="../js/i18n.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/sync.js"></script>
+<script src="../js/render.js"></script>
+<script src="../js/charts.js"></script>
+<script src="../js/app.js"></script>
+
+<!-- Mocks -->
+<script src="mocks/chartjs-mock.js"></script>
+<script src="mocks/firebase-mock.js"></script>
+
+<!-- Test utilities -->
+<script>
+function _clearLocalStorage() {
+  ['cave_wines','cave_wines_savedAt','cave_slots','cave_slots_savedAt',
+   'cave_token','cave_token_p','cave_admin_token','cave_admin_token_p',
+   'cave_pw_bootstrap','cave_theme','cave_lang'].forEach(function(k) {
+    try { localStorage.removeItem(k); } catch(e) {}
+    try { sessionStorage.removeItem(k); } catch(e) {}
+  });
+}
+function _clearToasts() {
+  const wrap = document.getElementById('toast-wrap');
+  if (wrap) wrap.innerHTML = '';
+}
+function setupModule() {
+  _clearLocalStorage();
+  _clearToasts();
+  resetMockFirebase();
+  if (typeof logout === 'function') logout();
+  wines = [];
+  slots = [];
+  view = 'dashboard';
+  selectedId = null;
+  editId = null;
+  search = '';
+  filterColor = 'all';
+  sortBy = 'dateAdded';
+  sortDir = 'desc';
+  viewMode = 'grid';
+  cellarTab = 'cellar';
+  appForm = { ...EMPTY_FORM };
+  activeFilters = {};
+  showFilterPanel = false;
+  selectMode = false;
+  selectedIds = new Set();
+  detailTab = 'info';
+  quickAdd = false;
+  appTheme = 'system';
+  selectedSlot = null;
+  pendingSlotLookup = null;
+  rackBatchMode = false;
+  _shortcutsOverlay = false;
+  const c = document.getElementById('content');
+  if (c) c.innerHTML = '';
+  const h = document.getElementById('header');
+  if (h) h.innerHTML = '';
+  const sb = document.getElementById('sb-nav');
+  if (sb) sb.innerHTML = '';
+  const overlay = document.getElementById('shortcuts-overlay');
+  if (overlay) overlay.remove();
+}
+function teardownModule() {
+  _clearLocalStorage();
+  _clearToasts();
+  resetMockFirebase();
+}
+</script>
+
+<!-- Tests -->
+<script>
+  QUnit.module('Minimal', { beforeEach: setupModule, afterEach: teardownModule });
+  for (let i = 1; i <= 12; i++) {
+    QUnit.test('async test ' + i, async function(assert) {
+      console.log('  body:', i);
+      await Promise.resolve();
+      console.log('  done:', i);
+      assert.ok(true);
+    });
+  }
+</script>
+</body>
+</html>
